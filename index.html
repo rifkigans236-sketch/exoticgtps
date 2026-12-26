@@ -41,14 +41,14 @@ section{padding:34px 0 45px}.heading{text-align:center;margin-bottom:24px}.headi
 </div></section>
 <section id="status" class="wrap"><div class="heading"><h2>Cek Status Pesanan</h2><p>Masukkan ID order yang kamu dapat setelah mengirim pesanan.</p></div><div class="panel">
 <div class="field"><label for="lookupId">ID Pesanan</label><input id="lookupId" placeholder="Contoh: EXOTIC-12345678"></div><button class="btn" id="checkStatus" style="margin-top:12px">Cek Status</button><div id="statusResult" aria-live="polite"></div>
-<p class="hint">Catatan: versi demo ini hanya dapat membaca pesanan yang tersimpan di browser/perangkat yang sama. Status lintas perangkat memerlukan database/backend.</p></div></section>
+<p class="hint">Status pesanan dibaca langsung dari database EXOTICGTPS menggunakan ID pesanan.</p></div></section>
 <section id="testimoni" class="wrap"><div class="heading"><h2>Rating & Testimoni Pelanggan</h2><p>Bagikan pengalamanmu menggunakan layanan EXOTICGTPS.</p></div><div class="panel">
 <form id="reviewForm"><div class="formgrid">
 <div class="field"><label for="reviewName">Nama / nickname</label><input id="reviewName" required maxlength="40" placeholder="Nama atau nickname"></div>
 <div class="field"><label for="reviewStars">Rating bintang</label><select id="reviewStars" required><option value="">Pilih rating</option><option value="5">★★★★★ — 5/5</option><option value="4">★★★★☆ — 4/5</option><option value="3">★★★☆☆ — 3/5</option><option value="2">★★☆☆☆ — 2/5</option><option value="1">★☆☆☆☆ — 1/5</option></select></div>
 <div class="field full"><label for="reviewComment">Komentar</label><textarea id="reviewComment" required maxlength="500" placeholder="Tulis komentar atau saran (maksimal 500 karakter)"></textarea></div>
 </div><button class="btn submit" type="submit">Kirim Rating & Komentar</button></form>
-<p class="hint">Ulasan pada versi ini disimpan di browser/perangkat pengirim. Agar semua pengunjung dapat melihat ulasan yang sama, hubungkan ke database/backend dan tambahkan moderasi.</p>
+<p class="hint">Ulasan tersimpan di database dan akan tampil setelah disetujui developer.</p>
 <div id="reviewList" style="margin-top:20px"></div>
 </div></section>
 <section id="promo" class="wrap"><div class="heading"><h2>Tukar Kode Promo</h2><p>Masukkan kode promo untuk mendapatkan potongan harga.</p></div><div class="panel"><div class="field"><label for="promoInput">Kode promo</label><input id="promoInput" maxlength="40" placeholder="Contoh: EXOTICHEMAT"></div><button class="btn" type="button" id="applyPromo" style="margin-top:12px">Gunakan Promo</button><div id="promoResult" class="statusline" aria-live="polite">Belum ada kode promo yang digunakan.</div><p class="hint">Promo mengikuti masa berlaku dan kuota penukaran yang ditetapkan EXOTICGTPS.</p></div></section>
@@ -59,133 +59,128 @@ section{padding:34px 0 45px}.heading{text-align:center;margin-bottom:24px}.headi
 <script type="module">
 import { supabase } from "./supabase-client.js";
 const ADMIN_WHATSAPP="6285175048554";
-let packages = [];
-let appliedPromo = null;
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
+const $=id=>document.getElementById(id);
+let packages=[],appliedPromo=null;
 
-async function loadPackages() {
-  const { data, error } = await supabase
-    .from("packages")
-    .select("id,name,price")
-    .eq("is_active", true)
-    .order("id");
-
-  if (error) throw error;
-
-  packages = (data || []).map(p => ({
-    id: p.id,
-    name: p.name,
-    price: Number(p.price)
-  }));
-}
-const STORE_KEY="exoticgtps_orders_v1";
-const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-const getOrders=()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch{return[]}};
-const saveOrders=orders=>localStorage.setItem(STORE_KEY,JSON.stringify(orders));
-const cards=document.getElementById("packages"),select=document.getElementById("package");
-loadPackages().then(() => {
-  cards.replaceChildren();
-  select.innerHTML = '<option value="">-- Pilih paket --</option>';
-
-  packages.forEach((p, i) => {
-    const card = document.createElement("article");
-    card.className = "package";
-
-    const small = document.createElement("small");
-    small.textContent = "LIVE BRAND AMBASSADOR";
-
-    const title = document.createElement("h3");
-    title.textContent = p.name;
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = rupiah(p.price);
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.index = String(i);
-    button.textContent = "Pilih Paket";
-
-    card.append(small, title, price, button);
-    cards.appendChild(card);
-
-    const opt = document.createElement("option");
-    opt.value = String(i);
-    opt.textContent = `${p.name} — ${rupiah(p.price)}`;
-    select.appendChild(opt);
+async function loadPackages(){
+  const {data,error}=await supabase.from("packages").select("id,name,price").eq("is_active",true).order("id");
+  if(error) throw error;
+  packages=(data||[]).map(p=>({...p,price:Number(p.price)}));
+  const cards=$("packages"),select=$("package");
+  cards.replaceChildren(); select.innerHTML='<option value="">-- Pilih paket --</option>';
+  packages.forEach((p,i)=>{
+    const card=document.createElement("article");card.className="package";
+    const small=document.createElement("small");small.textContent="LIVE BRAND AMBASSADOR";
+    const title=document.createElement("h3");title.textContent=p.name;
+    const price=document.createElement("div");price.className="price";price.textContent=rupiah(p.price);
+    const button=document.createElement("button");button.type="button";button.dataset.index=String(i);button.textContent="Pilih Paket";
+    card.append(small,title,price,button);cards.append(card);
+    const opt=document.createElement("option");opt.value=String(i);opt.textContent=p.name+" — "+rupiah(p.price);select.append(opt);
   });
-
-  if (packages.length === 0) {
-    cards.textContent = "Belum ada paket aktif.";
-  }
-}).catch(error => {
-  console.error("Gagal memuat paket:", error);
-  cards.textContent = "Gagal memuat paket. Silakan hubungi admin.";
+  if(!packages.length) cards.textContent="Belum ada paket aktif.";
+}
+$("packages").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-index]");if(!b)return;
+  $("package").value=b.dataset.index;
+  document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));
+  b.closest(".package").classList.add("selected");
+  $("order").scrollIntoView({behavior:"smooth"});
 });
-cards.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;select.value=b.dataset.index;document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));b.closest(".package").classList.add("selected");document.getElementById("order").scrollIntoView({behavior:"smooth"})});
-document.getElementById("applyPromo").addEventListener("click",async()=>{
-  const code=document.getElementById("promoInput").value.trim().toUpperCase();
-  const result=document.getElementById("promoResult");
+$("applyPromo").addEventListener("click",async()=>{
+  const code=$("promoInput").value.trim().toUpperCase(),result=$("promoResult");
   appliedPromo=null;
   if(!code){result.textContent="Masukkan kode promo terlebih dahulu.";return;}
   result.textContent="Memeriksa kode promo...";
   try{
-    const {data,error}=await supabase.from("promos")
-      .select("id,code,description,discount_percent,starts_at,ends_at,is_active,max_redemptions,redeemed_count")
-      .eq("code",code).eq("is_active",true).maybeSingle();
-    if(error) throw error;
-    if(!data) throw new Error("Kode promo tidak ditemukan atau tidak aktif.");
+    const {data,error}=await supabase.from("promos").select("code,discount_percent,starts_at,ends_at,max_redemptions,redeemed_count").eq("code",code).eq("is_active",true).maybeSingle();
+    if(error)throw error;if(!data)throw new Error("Kode promo tidak ditemukan atau tidak aktif.");
     const now=Date.now();
-    if(data.starts_at && new Date(data.starts_at).getTime()>now) throw new Error("Promo belum mulai berlaku.");
-    if(data.ends_at && new Date(data.ends_at).getTime()<now) throw new Error("Masa berlaku promo sudah berakhir.");
-    if(data.max_redemptions!==null && data.redeemed_count>=data.max_redemptions) throw new Error("Kuota penukaran promo sudah habis.");
-    appliedPromo=data;
-    result.textContent="Promo "+data.code+" berhasil dipilih: diskon "+data.discount_percent+"%. Diskon akan dikunci saat order dikirim.";
-  }catch(error){result.textContent=error.message||"Gagal memeriksa promo.";}
+    if(data.starts_at&&new Date(data.starts_at).getTime()>now)throw new Error("Promo belum mulai berlaku.");
+    if(data.ends_at&&new Date(data.ends_at).getTime()<now)throw new Error("Masa berlaku promo sudah berakhir.");
+    if(data.max_redemptions!==null&&data.redeemed_count>=data.max_redemptions)throw new Error("Kuota penukaran promo sudah habis.");
+    appliedPromo=data;result.textContent="Kode "+data.code+" dipilih: diskon "+data.discount_percent+"%. Kuota akan digunakan saat order dikirim.";
+  }catch(err){result.textContent=err.message||"Gagal memeriksa promo.";}
 });
-document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("orderForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const waWindow=window.open("about:blank","_blank");
-const idx=Number(select.value),p=packages[idx];
-if(!p){if(waWindow)waWindow.close();alert("Pilih paket terlebih dahulu.");return;}
-const data={name:document.getElementById("name").value.trim(),wa:document.getElementById("wa").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,payment:document.getElementById("payment").value,platform:document.getElementById("platform").value,notes:document.getElementById("notes").value.trim()};
-let finalPrice=p.price;
-if(appliedPromo){
-  const {data:redeemed,error}=await supabase.rpc("redeem_promo",{p_code:appliedPromo.code});
-  if(error || !redeemed || !redeemed.length){
-    if(waWindow)waWindow.close();
-    appliedPromo=null;
-    document.getElementById("promoResult").textContent=error?.message||"Kuota promo tidak tersedia. Silakan periksa kembali.";
-    alert("Promo gagal digunakan. Order belum dikirim.");
-    return;
-  }
-  appliedPromo=redeemed[0];
-  finalPrice=Math.round(p.price*(100-appliedPromo.discount_percent)/100);
+$("orderForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const button=e.submitter||e.target.querySelector('[type="submit"]');button.disabled=true;
+  try{
+    const p=packages[Number($("package").value)];if(!p)throw new Error("Pilih paket terlebih dahulu.");
+    const customer={name:$("name").value.trim(),wa:$("wa").value.trim(),date:$("date").value,time:$("time").value,payment:$("payment").value,platform:$("platform").value,notes:$("notes").value.trim()};
+    const orderCode="EXOTIC-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
+    let promo=null,total=p.price;
+    if(appliedPromo){
+      const {data,error}=await supabase.rpc("redeem_promo",{p_code:appliedPromo.code});
+      if(error)throw error;
+      promo=Array.isArray(data)?data[0]:data;
+      if(!promo||!promo.discount_percent)throw new Error("Promo gagal digunakan atau kuotanya habis.");
+      total=Math.round(p.price*(100-Number(promo.discount_percent))/100);
+    }
+    const payload={
+      order_code:orderCode,customer_name:customer.name,customer_whatsapp:customer.wa,
+      package_id:p.id,package_name:p.name,package_price:p.price,promo_code:promo?.code||null,
+      discount_percent:Number(promo?.discount_percent||0),total_price:total,
+      schedule_date:customer.date,schedule_time:customer.time,platform:customer.platform,
+      payment_method:customer.payment,notes:customer.notes,status:"Menunggu konfirmasi"
+    };
+    const {error}=await supabase.from("orders").insert(payload);
+    if(error)throw error;
+    $("lookupId").value=orderCode;
+    const message=["HALO EXOTICGTPS, SAYA INGIN ORDER","ID Order: "+orderCode,"Nama: "+customer.name,"WhatsApp: "+customer.wa,"Paket: "+p.name,"Harga normal: "+rupiah(p.price),...(promo?["Kode promo: "+promo.code,"Diskon: "+promo.discount_percent+"%"]:[]),"Total: "+rupiah(total),"Jadwal: "+customer.date+" pukul "+customer.time,"Platform: "+customer.platform,"Pembayaran: "+customer.payment,"Catatan: "+(customer.notes||"-"),"","Mohon konfirmasi jadwal dan instruksi pembayaran."].join("\n");
+    $("statusResult").textContent="Order tersimpan di database. ID pesanan: "+orderCode;
+    appliedPromo=null;$("promoResult").textContent="Belum ada kode promo yang digunakan.";
+    window.location.href="https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message);
+  }catch(err){alert(err.message||"Order gagal disimpan. Silakan coba lagi.");}
+  finally{button.disabled=false;}
+});
+$("checkStatus").addEventListener("click",async()=>{
+  const code=$("lookupId").value.trim().toUpperCase(),box=$("statusResult");
+  if(!code){box.textContent="Masukkan ID pesanan.";return;}
+  box.textContent="Memeriksa status...";
+  try{
+    const {data,error}=await supabase.rpc("get_order_status",{p_order_code:code});
+    if(error)throw error;const order=Array.isArray(data)?data[0]:data;
+    if(!order){box.textContent="Pesanan tidak ditemukan. Periksa ID pesanan.";return;}
+    box.replaceChildren();
+    const panel=document.createElement("div");panel.className="statusline";
+    const strong=document.createElement("strong");strong.textContent=order.order_code;
+    const p=document.createElement("p");p.textContent=order.package_name+" — "+rupiah(order.total_price);
+    const date=document.createElement("p");date.textContent="Jadwal: "+order.schedule_date+" pukul "+String(order.schedule_time||"").slice(0,5);
+    const status=document.createElement("span");status.className="status";status.textContent=order.status;
+    panel.append(strong,p,date,status);box.append(panel);
+  }catch(err){box.textContent=err.message||"Gagal memeriksa status pesanan.";}
+});
+function escapeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function renderReviews(){
+  const box=$("reviewList");box.textContent="Memuat ulasan...";
+  try{
+    const {data,error}=await supabase.from("reviews").select("customer_name,stars,comment,created_at").eq("is_approved",true).order("created_at",{ascending:false}).limit(30);
+    if(error)throw error;box.replaceChildren();
+    if(!data?.length){box.textContent="Belum ada ulasan yang ditampilkan.";return;}
+    data.forEach(r=>{
+      const item=document.createElement("article");item.className="tile";item.style.marginTop="10px";
+      const row=document.createElement("div");row.className="row";
+      const name=document.createElement("strong");name.textContent=r.customer_name;
+      const stars=document.createElement("span");stars.style.color="#fcd34d";stars.textContent="★".repeat(r.stars)+"☆".repeat(5-r.stars)+" ("+r.stars+"/5)";
+      const comment=document.createElement("p");comment.style.marginTop="8px";comment.textContent=r.comment;
+      const date=document.createElement("div");date.className="hint";date.textContent=new Date(r.created_at).toLocaleDateString("id-ID");
+      row.append(name,stars);item.append(row,comment,date);box.append(item);
+    });
+  }catch(err){box.textContent="Ulasan belum dapat dimuat: "+(err.message||"kesalahan database");}
 }
-const orderId="EXOTIC-"+Date.now().toString().slice(-8);
-const orders=getOrders();orders.push({id:orderId,package:p.name,price:finalPrice,originalPrice:p.price,promo:appliedPromo?.code||null,date:data.date,time:data.time,payment:data.payment,status:"Menunggu konfirmasi",createdAt:new Date().toISOString()});saveOrders(orders);
-const message=["HALO EXOTICGTPS, SAYA INGIN ORDER","ID Order: "+orderId,"Nama: "+data.name,"WhatsApp: "+data.wa,"Paket: "+p.name,"Harga normal: "+rupiah(p.price),...(appliedPromo?["Kode promo: "+appliedPromo.code,"Diskon: "+appliedPromo.discount_percent+"%"]:[]),"Total setelah diskon: "+rupiah(finalPrice),"Jadwal: "+data.date+" pukul "+data.time,"Platform: "+data.platform,"Pembayaran: "+data.payment,"Catatan: "+(data.notes||"-"),"","Mohon konfirmasi ketersediaan jadwal dan instruksi pembayaran."].join("\n");
-document.getElementById("lookupId").value=orderId;renderStatus(orderId);
-const whatsappUrl="https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message);
-if(waWindow)waWindow.location.href=whatsappUrl;else window.location.href=whatsappUrl;
+$("reviewForm").addEventListener("submit",async e=>{
+  e.preventDefault();const button=e.submitter||e.target.querySelector('[type="submit"]');button.disabled=true;
+  try{
+    const payload={customer_name:$("reviewName").value.trim(),stars:Number($("reviewStars").value),comment:$("reviewComment").value.trim(),is_approved:false};
+    const {error}=await supabase.from("reviews").insert(payload);if(error)throw error;
+    e.target.reset();alert("Ulasan terkirim dan menunggu persetujuan developer.");await renderReviews();
+  }catch(err){alert(err.message||"Ulasan gagal dikirim.");}
+  finally{button.disabled=false;}
 });
-function renderStatus(id){const result=document.getElementById("statusResult");const order=getOrders().find(o=>o.id.toLowerCase()===id.trim().toLowerCase());if(!order){result.innerHTML='<div class="statusline">Pesanan tidak ditemukan pada browser ini. Pastikan ID benar atau hubungi admin.</div>';return}
-result.innerHTML=`<div class="statusline"><strong>${order.id}</strong><p>${order.package} — ${rupiah(order.price)}</p><p>Jadwal: ${order.date} pukul ${order.time}</p><span class="status">${order.status}</span></div>`}
-document.getElementById("checkStatus").addEventListener("click",()=>renderStatus(document.getElementById("lookupId").value));
-function renderAdmin(){const box=document.getElementById("adminOrders"),orders=getOrders().slice().reverse();if(!orders.length){box.innerHTML='<div class="empty">Belum ada order demo yang dibuat dari browser ini.</div>';return}
-box.innerHTML='<div class="tablewrap"><table><thead><tr><th>ID</th><th>Paket</th><th>Jadwal</th><th>Status</th><th>Ubah</th></tr></thead><tbody>'+orders.map(o=>`<tr><td>${o.id}</td><td>${o.package}</td><td>${o.date} ${o.time}</td><td>${o.status}</td><td><select data-order="${o.id}" aria-label="Ubah status ${o.id}"><option ${o.status==="Menunggu konfirmasi"?"selected":""}>Menunggu konfirmasi</option><option ${o.status==="Pembayaran diterima"?"selected":""}>Pembayaran diterima</option><option ${o.status==="Sedang diproses"?"selected":""}>Sedang diproses</option><option ${o.status==="Selesai"?"selected":""}>Selesai</option></select></td></tr>`).join("")+'</tbody></table></div>';
-box.querySelectorAll("select[data-order]").forEach(sel=>sel.addEventListener("change",()=>{const all=getOrders(),item=all.find(o=>o.id===sel.dataset.order);if(item){item.status=sel.value;saveOrders(all);renderAdmin()}}))}
-
-const REVIEW_KEY="exoticgtps_reviews_v1";
-function getReviews(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]")}catch{return[]}}
-function renderReviews(){const box=document.getElementById("reviewList"),reviews=getReviews().slice().reverse();if(!reviews.length){box.innerHTML='<div class="empty">Belum ada ulasan. Jadilah pelanggan pertama yang memberikan rating.</div>';return}
-box.innerHTML=reviews.map(r=>`<article class="tile" style="margin-top:10px"><div class="row"><strong>${escapeText(r.name)}</strong><span style="color:#fcd34d">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)} (${r.stars}/5)</span></div><p style="margin-top:8px">${escapeText(r.comment)}</p><div class="hint">${new Date(r.createdAt).toLocaleDateString("id-ID")}</div></article>`).join("")}
-function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const reviews=getReviews();reviews.push({name:document.getElementById("reviewName").value.trim(),stars:Number(document.getElementById("reviewStars").value),comment:document.getElementById("reviewComment").value.trim(),createdAt:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(reviews));e.target.reset();renderReviews();alert("Terima kasih! Ulasan tersimpan pada perangkat ini.")});
-
+$("year").textContent=new Date().getFullYear();
+loadPackages().catch(err=>{$("packages").textContent="Gagal memuat paket: "+err.message;});
 renderReviews();
-
-
 </script>
 </body>
 </html>
