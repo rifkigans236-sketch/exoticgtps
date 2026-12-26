@@ -161,6 +161,18 @@
       <div id="promos"></div>
     </section>
 
+    <section class="panel">
+      <h2>Kelola Pesanan</h2>
+      <p class="muted">Pesanan terbaru dari database EXOTICGTPS.</p>
+      <div id="orders"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Moderasi Ulasan</h2>
+      <p class="muted">Setujui ulasan sebelum ditampilkan di halaman utama.</p>
+      <div id="reviews"></div>
+    </section>
+
   </main>
 </div>
 
@@ -190,9 +202,11 @@
     $("packageMessage").textContent = "Memuat paket...";
     $("promoMessage").textContent = "Memuat promo...";
 
-    const [packages, promos] = await Promise.all([
+    const [packages, promos, orders, reviews] = await Promise.all([
       developer.getPackages(),
-      developer.getPromos()
+      developer.getPromos(),
+      developer.getOrders(),
+      developer.getReviews()
     ]);
 
     $("packages").innerHTML = packages.map(item => `
@@ -220,6 +234,27 @@
         <button class="danger" data-delete-promo="${escapeHtml(item.id)}">Hapus Promo</button>
       </div>
     `).join("");
+
+    $("orders").innerHTML = orders.length ? orders.map(item => `
+      <div class="item">
+        <b>${escapeHtml(item.order_code)}</b>
+        <p>${escapeHtml(item.customer_name)} · ${escapeHtml(item.customer_whatsapp)}</p>
+        <p>${escapeHtml(item.package_name)} — Rp ${Number(item.total_price).toLocaleString("id-ID")}</p>
+        <p>Jadwal: ${escapeHtml(item.schedule_date)} ${escapeHtml(item.schedule_time)}</p>
+        <p>Pembayaran: ${escapeHtml(item.payment_method)} · ${escapeHtml(item.platform)}</p>
+        <label class="muted">Status pesanan</label>
+        <select data-order-status="${escapeHtml(item.id)}">
+          ${["Menunggu konfirmasi","Pembayaran diterima","Sedang diproses","Selesai","Dibatalkan"].map(s => `<option ${item.status===s?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </div>`).join("") : '<p class="muted">Belum ada pesanan.</p>';
+
+    $("reviews").innerHTML = reviews.length ? reviews.map(item => `
+      <div class="item">
+        <b>${escapeHtml(item.customer_name)} · ${Number(item.stars)}/5</b>
+        <p>${escapeHtml(item.comment)}</p>
+        <p>Status: ${item.is_approved ? "Disetujui" : "Menunggu persetujuan"}</p>
+        <button data-review-approve="${escapeHtml(item.id)}" data-approved="${item.is_approved ? "true" : "false"}">${item.is_approved ? "Batalkan persetujuan" : "Setujui ulasan"}</button>
+      </div>`).join("") : '<p class="muted">Belum ada ulasan.</p>';
 
     $("packageMessage").textContent = "";
     $("promoMessage").textContent = "";
@@ -398,6 +433,14 @@
       supabase.from("promos").update({is_active: !active}).eq("id", togglePromoId)
         .then(({error}) => error ? alert(error.message) : refresh())
         .catch(error => alert(error.message));
+    }
+    const orderId = event.target.dataset.orderStatus;
+    if (orderId) developer.updateOrderStatus(orderId, event.target.value)
+      .then(refresh).catch(error => alert(error.message));
+    const reviewId = event.target.dataset.reviewApprove;
+    if (reviewId) {
+      const approved = event.target.dataset.approved !== "true";
+      developer.approveReview(reviewId, approved).then(refresh).catch(error => alert(error.message));
     }
   });
 
