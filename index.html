@@ -2,89 +2,190 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#240707">
-<title>KYY STORE — Live Brand Ambassador</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#240909">
+<meta name="description" content="EXOTICGTPS — layanan Live Brand Ambassador. Pilih paket dan pesan dengan mudah.">
+<title>EXOTICGTPS — Live Brand Ambassador</title>
 <style>
-:root{--bg:#120707;--panel:#241010;--panel2:#351313;--purple:#dc2626;--pink:#fb7185;--text:#fff5f5;--muted:#d6b8b8;--line:#5c2525}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#5b1010 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{width:min(1050px,92%);margin:auto}.top{padding:22px 0;display:flex;justify-content:space-between;align-items:center}.logo{font-weight:900;letter-spacing:2px;font-size:1.25rem}.logo span{color:var(--pink)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.8rem}
-.hero{padding:65px 0 42px;text-align:center}.eyebrow{color:#fecaca;text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:800}.hero h1{font-size:clamp(2.5rem,8vw,5rem);line-height:1.02;margin:14px 0;background:linear-gradient(90deg,#fff,#fca5a5,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:600px;margin:16px auto 25px}.btn{display:inline-block;background:linear-gradient(100deg,var(--purple),#d946ef);color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 28px #dc262644}
-section{padding:28px 0 45px}.heading{text-align:center;margin-bottom:24px}.heading h2{font-size:1.8rem;margin:0 0 5px}.heading p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}.package{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:20px;position:relative}.package small{color:#fecaca}.package h3{margin:8px 0 2px}.price{font-size:1.65rem;font-weight:900;color:#fecaca}.package button{width:100%;margin-top:14px;background:#5b1717;color:white;border:1px solid #8f3030;border-radius:10px;padding:10px;font-weight:750;cursor:pointer}.package button:hover{background:#7f1d1d}
-.panel{background:#1b0b0b;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);max-width:720px;margin:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:.9rem;font-weight:700}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#100707;color:var(--text);font:inherit}textarea{min-height:90px;resize:vertical}.hint{font-size:.8rem;color:var(--muted)}.paybox{background:#301010;border:1px solid var(--line);padding:15px;border-radius:13px;margin-top:17px}.paybox h3{margin:0 0 5px}.paybox p{margin:4px 0;color:var(--muted);font-size:.9rem}.notice{color:#ffe0e0;font-size:.85rem;margin:12px 0}.submit{width:100%;margin-top:18px;font-size:1rem}.footer{text-align:center;color:var(--muted);padding:28px 0 45px;font-size:.85rem}.selected{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 10px 35px #dc262622}
-@media(max-width:600px){.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding-top:42px}}
+:root{--bg:#180606;--panel:#2b0b0b;--panel2:#3a1010;--purple:#dc2626;--pink:#f87171;--text:#f8f4ff;--muted:#fecaca;--line:#641b1b;--good:#86efac;--warn:#fcd34d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#4a1111 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}.wrap{width:min(1050px,92%);margin:auto}.top{position:sticky;top:0;z-index:10;background:#180606eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topinner{padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:14px}.logo{font-weight:950;letter-spacing:2px;font-size:1.2rem;white-space:nowrap}.logo span{color:var(--pink)}nav{display:flex;gap:7px;overflow-x:auto;max-width:75%;scrollbar-width:thin}nav a{font-size:.82rem;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:9px;white-space:nowrap}nav a:hover{background:#641515;color:white}
+.hero{padding:70px 0 48px;text-align:center}.eyebrow{color:#fca5a5;text-transform:uppercase;letter-spacing:3px;font-size:.75rem;font-weight:800}.hero h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.02;margin:14px 0;background:linear-gradient(90deg,#fff,#fca5a5,#dbeafe);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;margin:16px auto 25px}.btn{display:inline-block;background:linear-gradient(100deg,var(--purple),#b91c1c);color:white;border:0;border-radius:12px;padding:12px 18px;font-weight:800;text-decoration:none;cursor:pointer;box-shadow:0 8px 28px #dc262644}.btn.secondary{background:#3a1010;border:1px solid #991b1b;box-shadow:none}.btn.small{padding:9px 12px;font-size:.88rem}
+section{padding:34px 0 45px}.heading{text-align:center;margin-bottom:24px}.heading h2{font-size:1.8rem;margin:0 0 5px}.heading p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}.package,.tile{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:20px}.package small{color:#fca5a5}.package h3{margin:8px 0 2px}.price{font-size:1.65rem;font-weight:900;color:#fca5a5}.package button{width:100%;margin-top:14px;background:#641515;color:white;border:1px solid #991b1b;border-radius:10px;padding:10px;font-weight:750;cursor:pointer}.package button:hover{background:#991b1b}.selected{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 10px 35px #dc262622}
+.panel{background:#2b0b0b;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);max-width:760px;margin:auto}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:.9rem;font-weight:700}input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#180606;color:var(--text);font:inherit}textarea{min-height:90px;resize:vertical}.hint,.muted{font-size:.86rem;color:var(--muted)}.paybox{background:#3a1010;border:1px solid var(--line);padding:15px;border-radius:13px;margin-top:17px}.paybox h3{margin:0 0 5px}.paybox p{margin:4px 0;color:var(--muted);font-size:.9rem}.notice{color:#fecaca;font-size:.85rem;margin:12px 0}.submit{width:100%;margin-top:18px;font-size:1rem}.statusline{padding:12px;border-radius:12px;background:#3a1010;border:1px solid var(--line);margin-top:12px}.status{display:inline-block;border-radius:99px;padding:4px 9px;font-size:.78rem;background:#49351a;color:#fde68a}.status.paid,.status.done{background:#153923;color:#bbf7d0}.status.process{background:#641515;color:#fee2e2}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.tile h3{margin:4px 0 7px}.tile p{color:var(--muted);margin:0}.promo{border-color:#991b1b;background:linear-gradient(135deg,#4a1111,#3a1010)}.tag{font-size:.75rem;color:#fecaca;letter-spacing:1px;text-transform:uppercase;font-weight:800}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.footer{text-align:center;color:var(--muted);padding:28px 0 45px;font-size:.85rem}.warning{border:1px solid #73551c;background:#2b2110;color:#fde68a;padding:12px 14px;border-radius:12px;font-size:.86rem;margin:12px 0}.danger{border-color:#315477;background:#142b46;color:#fecdd3}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:#fca5a5}
+@media(max-width:680px){.topinner{align-items:flex-start;flex-direction:column}.topinner nav{max-width:100%;width:100%}.hero{padding-top:48px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}
 </style>
 </head>
 <body>
-<header class="wrap top"><div class="logo">KYY<span> STORE</span></div><div class="pill">LIVE BRAND AMBASSADOR</div></header>
+<header class="top"><div class="wrap topinner"><a class="logo" href="#beranda" style="text-decoration:none">PIXEL<span>GTPS</span></a>
+<nav aria-label="Navigasi utama">
+<a href="#paket">Harga</a><a href="#order">Order</a><a href="#status">Cek Status</a><a href="#testimoni">Testimoni</a><a href="#promo">Promo</a><a href="#kontak">Kontak</a><a href="#developer">Developer</a>
+</nav></div></header>
 <main>
-<div class="wrap hero"><div class="eyebrow">Your live session starts here</div><h1>Make Your Live<br>Stand Out.</h1><p>Butuh Brand Ambassador untuk menemani live kamu? Pilih durasi, isi detail pesanan, lalu kirim order ke admin KYY STORE.</p><a class="btn" href="#paket">Lihat Paket</a></div>
+<section id="beranda" class="wrap hero"><div class="eyebrow">Live Brand Ambassador</div><h1>Make Your Live<br>Stand Out.</h1><p>Butuh Brand Ambassador untuk menemani live kamu? Pilih durasi, isi detail pesanan, lalu kirim order ke admin EXOTICGTPS.</p><a class="btn" href="#paket">Lihat Paket</a></section>
 <section id="paket" class="wrap"><div class="heading"><h2>Daftar Paket</h2><p>Pilih durasi live sesuai kebutuhanmu.</p></div><div class="grid" id="packages"></div></section>
-<section id="order" class="wrap"><div class="heading"><h2>Form Pemesanan</h2><p>Lengkapi data berikut dengan benar.</p></div>
-<div class="panel"><form id="orderForm"><div class="formgrid">
+<section id="order" class="wrap"><div class="heading"><h2>Form Pemesanan</h2><p>Lengkapi data berikut dengan benar.</p></div><div class="panel">
+<form id="orderForm"><div class="formgrid">
 <div class="field"><label for="name">Nama pelanggan</label><input id="name" required maxlength="60" placeholder="Nama kamu"></div>
 <div class="field"><label for="wa">Nomor WhatsApp</label><input id="wa" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
 <div class="field full"><label for="package">Pilih paket</label><select id="package" required><option value="">-- Pilih paket --</option></select></div>
 <div class="field"><label for="date">Tanggal live</label><input id="date" type="date" required></div>
 <div class="field"><label for="time">Jam mulai</label><input id="time" type="time" required></div>
-<div class="field full"><label for="payment">Metode pembayaran</label><select id="payment" required><option value="">-- Pilih pembayaran --</option><option>QRIS</option><option>DANA</option><option>GoPay</option><option>OVO</option><option>Transfer e-wallet lainnya</option></select></div>
+<div class="field full"><label for="platform">Platform live</label><select id="platform" required><option value="">-- Pilih platform --</option><option>TikTok</option><option>YouTube</option></select></div>
+<div class="field full"><label for="payment">Metode pembayaran</label><select id="payment" required><option value="">-- Pilih pembayaran --</option><option>QRIS</option><option>DANA</option><option>GoPay</option><option>OVO</option><option>E-wallet lainnya</option></select></div>
 <div class="field full"><label for="notes">Catatan pesanan (opsional)</label><textarea id="notes" maxlength="500" placeholder="Platform live, nama akun, detail kebutuhan, dan lainnya"></textarea></div>
 </div>
 <div class="paybox"><h3>Informasi pembayaran</h3><p>Setelah mengirim order, admin akan memberikan QRIS atau detail e-wallet resmi untuk pembayaran.</p><p><strong>Jangan transfer ke rekening/nomor yang tidak dikonfirmasi admin.</strong></p></div>
-<p class="notice">Order akan dikirim melalui WhatsApp. Pesanan diproses setelah admin mengonfirmasi jadwal dan pembayaran.</p>
-<button class="btn submit" type="submit">Kirim Order ke WhatsApp</button>
-</form></div></section>
+<p class="notice">Order dikirim melalui WhatsApp. Pesanan diproses setelah admin mengonfirmasi jadwal dan pembayaran.</p>
+<button class="btn submit" type="submit">Kirim Order ke WhatsApp</button></form>
+</div></section>
+<section id="status" class="wrap"><div class="heading"><h2>Cek Status Pesanan</h2><p>Masukkan ID order yang kamu dapat setelah mengirim pesanan.</p></div><div class="panel">
+<div class="field"><label for="lookupId">ID Pesanan</label><input id="lookupId" placeholder="Contoh: EXOTIC-12345678"></div><button class="btn" id="checkStatus" style="margin-top:12px">Cek Status</button><div id="statusResult" aria-live="polite"></div>
+<p class="hint">Catatan: versi demo ini hanya dapat membaca pesanan yang tersimpan di browser/perangkat yang sama. Status lintas perangkat memerlukan database/backend.</p></div></section>
+<section id="testimoni" class="wrap"><div class="heading"><h2>Rating & Testimoni Pelanggan</h2><p>Bagikan pengalamanmu menggunakan layanan EXOTICGTPS.</p></div><div class="panel">
+<form id="reviewForm"><div class="formgrid">
+<div class="field"><label for="reviewName">Nama / nickname</label><input id="reviewName" required maxlength="40" placeholder="Nama atau nickname"></div>
+<div class="field"><label for="reviewStars">Rating bintang</label><select id="reviewStars" required><option value="">Pilih rating</option><option value="5">★★★★★ — 5/5</option><option value="4">★★★★☆ — 4/5</option><option value="3">★★★☆☆ — 3/5</option><option value="2">★★☆☆☆ — 2/5</option><option value="1">★☆☆☆☆ — 1/5</option></select></div>
+<div class="field full"><label for="reviewComment">Komentar</label><textarea id="reviewComment" required maxlength="500" placeholder="Tulis komentar atau saran (maksimal 500 karakter)"></textarea></div>
+</div><button class="btn submit" type="submit">Kirim Rating & Komentar</button></form>
+<p class="hint">Ulasan pada versi ini disimpan di browser/perangkat pengirim. Agar semua pengunjung dapat melihat ulasan yang sama, hubungkan ke database/backend dan tambahkan moderasi.</p>
+<div id="reviewList" style="margin-top:20px"></div>
+</div></section>
+<section id="promo" class="wrap"><div class="heading"><h2>Tukar Kode Promo</h2><p>Masukkan kode promo untuk mendapatkan potongan harga.</p></div><div class="panel"><div class="field"><label for="promoInput">Kode promo</label><input id="promoInput" maxlength="40" placeholder="Contoh: PIXELHEMAT"></div><button class="btn" type="button" id="applyPromo" style="margin-top:12px">Gunakan Promo</button><div id="promoResult" class="statusline" aria-live="polite">Belum ada kode promo yang digunakan.</div><p class="hint">Promo mengikuti masa berlaku dan kuota penukaran yang ditetapkan EXOTICGTPS.</p></div></section>
+<section id="kontak" class="wrap"><div class="heading"><h2>Kontak Admin</h2><p>Hubungi admin untuk pertanyaan, jadwal, dan konfirmasi order.</p></div><div class="panel"><div class="row"><div><strong>WhatsApp Admin EXOTICGTPS</strong><div class="muted">6285716937359</div></div><a class="btn" id="contactAdmin" href="https://wa.me/6285716937359" target="_blank" rel="noopener">Chat Admin</a></div></div></section>
+<section id="developer" class="wrap"><div class="heading"><h2>Dashboard Developer</h2><p>Kelola paket, promo, masa berlaku, dan kuota penukaran.</p></div><div class="panel"><p>Dashboard developer menggunakan login Supabase yang terverifikasi.</p><a class="btn" href="./developer.html">Buka Dashboard Developer</a></div></section>
 </main>
-<footer class="footer">© <span id="year"></span> KYY STORE. All rights reserved.</footer>
-<script>
-/* PENTING: Ganti nomor ini dengan nomor WhatsApp admin KYY STORE.
-   Format internasional tanpa +, spasi, atau tanda hubung. Contoh Indonesia: 62812xxxxxxx */
-const ADMIN_WHATSAPP = "6285716937359";
-const packages = [
-  {name:"Paket 1 Jam",price:8000},
-  {name:"Paket 2 Jam",price:15000},
-  {name:"Paket 3 Jam",price:20000},
-  {name:"Paket 4 Jam",price:25000},
-  {name:"Paket 5 Jam",price:30000}
-];
-const rupiah = n => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
-const cards=document.getElementById("packages"), select=document.getElementById("package");
-packages.forEach((p,i)=>{
-  const card=document.createElement("article");card.className="package";
-  card.innerHTML=`<small>LIVE BRAND AMBASSADOR</small><h3>${p.name}</h3><div class="price">${rupiah(p.price)}</div><button type="button" data-index="${i}">Pilih Paket</button>`;
-  cards.appendChild(card);
-  const option=document.createElement("option");option.value=String(i);option.textContent=`${p.name} — ${rupiah(p.price)}`;select.appendChild(option);
+<footer class="footer">© <span id="year"></span> EXOTICGTPS. All rights reserved.</footer>
+<script type="module">
+import { supabase } from "./supabase-client.js";
+const ADMIN_WHATSAPP="6285716937359";
+let packages = [];
+let appliedPromo = null;
+
+async function loadPackages() {
+  const { data, error } = await supabase
+    .from("packages")
+    .select("id,name,price")
+    .eq("is_active", true)
+    .order("id");
+
+  if (error) throw error;
+
+  packages = (data || []).map(p => ({
+    id: p.id,
+    name: p.name,
+    price: Number(p.price)
+  }));
+}
+const STORE_KEY="exoticgtps_orders_v1";
+const rupiah=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
+const getOrders=()=>{try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]")}catch{return[]}};
+const saveOrders=orders=>localStorage.setItem(STORE_KEY,JSON.stringify(orders));
+const cards=document.getElementById("packages"),select=document.getElementById("package");
+loadPackages().then(() => {
+  cards.replaceChildren();
+  select.innerHTML = '<option value="">-- Pilih paket --</option>';
+
+  packages.forEach((p, i) => {
+    const card = document.createElement("article");
+    card.className = "package";
+
+    const small = document.createElement("small");
+    small.textContent = "LIVE BRAND AMBASSADOR";
+
+    const title = document.createElement("h3");
+    title.textContent = p.name;
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = rupiah(p.price);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.index = String(i);
+    button.textContent = "Pilih Paket";
+
+    card.append(small, title, price, button);
+    cards.appendChild(card);
+
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${p.name} — ${rupiah(p.price)}`;
+    select.appendChild(opt);
+  });
+
+  if (packages.length === 0) {
+    cards.textContent = "Belum ada paket aktif.";
+  }
+}).catch(error => {
+  console.error("Gagal memuat paket:", error);
+  cards.textContent = "Gagal memuat paket. Silakan hubungi admin.";
 });
-cards.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;select.value=b.dataset.index;document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));b.closest(".package").classList.add("selected");document.getElementById("order").scrollIntoView({behavior:"smooth"});});
+cards.addEventListener("click",e=>{const b=e.target.closest("button[data-index]");if(!b)return;select.value=b.dataset.index;document.querySelectorAll(".package").forEach(x=>x.classList.remove("selected"));b.closest(".package").classList.add("selected");document.getElementById("order").scrollIntoView({behavior:"smooth"})});
+document.getElementById("applyPromo").addEventListener("click",async()=>{
+  const code=document.getElementById("promoInput").value.trim().toUpperCase();
+  const result=document.getElementById("promoResult");
+  appliedPromo=null;
+  if(!code){result.textContent="Masukkan kode promo terlebih dahulu.";return;}
+  result.textContent="Memeriksa kode promo...";
+  try{
+    const {data,error}=await supabase.from("promos")
+      .select("id,code,description,discount_percent,starts_at,ends_at,is_active,max_redemptions,redeemed_count")
+      .eq("code",code).eq("is_active",true).maybeSingle();
+    if(error) throw error;
+    if(!data) throw new Error("Kode promo tidak ditemukan atau tidak aktif.");
+    const now=Date.now();
+    if(data.starts_at && new Date(data.starts_at).getTime()>now) throw new Error("Promo belum mulai berlaku.");
+    if(data.ends_at && new Date(data.ends_at).getTime()<now) throw new Error("Masa berlaku promo sudah berakhir.");
+    if(data.max_redemptions!==null && data.redeemed_count>=data.max_redemptions) throw new Error("Kuota penukaran promo sudah habis.");
+    appliedPromo=data;
+    result.textContent="Promo "+data.code+" berhasil dipilih: diskon "+data.discount_percent+"%. Diskon akan dikunci saat order dikirim.";
+  }catch(error){result.textContent=error.message||"Gagal memeriksa promo.";}
+});
 document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();
- if(ADMIN_WHATSAPP==="GANTI_DENGAN_NOMOR_ADMIN"){alert("Admin perlu mengatur nomor WhatsApp terlebih dahulu. Edit ADMIN_WHATSAPP di bagian script.");return;}
- const idx=Number(select.value), p=packages[idx];
- const data={
-  nama:document.getElementById("name").value.trim(),
-  wa:document.getElementById("wa").value.trim(),
-  tanggal:document.getElementById("date").value,
-  jam:document.getElementById("time").value,
-  pembayaran:document.getElementById("payment").value,
-  catatan:document.getElementById("notes").value.trim()
- };
- const orderId="KYY-"+Date.now().toString().slice(-8);
- const message=[
-  "HALO KYY STORE, SAYA INGIN ORDER",
-  "ID Order: "+orderId,
-  "Nama: "+data.nama,
-  "WhatsApp: "+data.wa,
-  "Paket: "+p.name,
-  "Harga: "+rupiah(p.price),
-  "Jadwal: "+data.tanggal+" pukul "+data.jam,
-  "Pembayaran: "+data.pembayaran,
-  "Catatan: "+(data.catatan||"-"),
-  "",
-  "Mohon konfirmasi ketersediaan jadwal dan instruksi pembayaran."
- ].join("\n");
- window.open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener");
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const waWindow=window.open("about:blank","_blank");
+const idx=Number(select.value),p=packages[idx];
+if(!p){if(waWindow)waWindow.close();alert("Pilih paket terlebih dahulu.");return;}
+const data={name:document.getElementById("name").value.trim(),wa:document.getElementById("wa").value.trim(),date:document.getElementById("date").value,time:document.getElementById("time").value,payment:document.getElementById("payment").value,platform:document.getElementById("platform").value,notes:document.getElementById("notes").value.trim()};
+let finalPrice=p.price;
+if(appliedPromo){
+  const {data:redeemed,error}=await supabase.rpc("redeem_promo",{p_code:appliedPromo.code});
+  if(error || !redeemed || !redeemed.length){
+    if(waWindow)waWindow.close();
+    appliedPromo=null;
+    document.getElementById("promoResult").textContent=error?.message||"Kuota promo tidak tersedia. Silakan periksa kembali.";
+    alert("Promo gagal digunakan. Order belum dikirim.");
+    return;
+  }
+  appliedPromo=redeemed[0];
+  finalPrice=Math.round(p.price*(100-appliedPromo.discount_percent)/100);
+}
+const orderId="EXOTIC-"+Date.now().toString().slice(-8);
+const orders=getOrders();orders.push({id:orderId,package:p.name,price:finalPrice,originalPrice:p.price,promo:appliedPromo?.code||null,date:data.date,time:data.time,payment:data.payment,status:"Menunggu konfirmasi",createdAt:new Date().toISOString()});saveOrders(orders);
+const message=["HALO EXOTICGTPS, SAYA INGIN ORDER","ID Order: "+orderId,"Nama: "+data.name,"WhatsApp: "+data.wa,"Paket: "+p.name,"Harga normal: "+rupiah(p.price),...(appliedPromo?["Kode promo: "+appliedPromo.code,"Diskon: "+appliedPromo.discount_percent+"%"]:[]),"Total setelah diskon: "+rupiah(finalPrice),"Jadwal: "+data.date+" pukul "+data.time,"Platform: "+data.platform,"Pembayaran: "+data.payment,"Catatan: "+(data.notes||"-"),"","Mohon konfirmasi ketersediaan jadwal dan instruksi pembayaran."].join("\n");
+document.getElementById("lookupId").value=orderId;renderStatus(orderId);
+const whatsappUrl="https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(message);
+if(waWindow)waWindow.location.href=whatsappUrl;else window.location.href=whatsappUrl;
 });
+function renderStatus(id){const result=document.getElementById("statusResult");const order=getOrders().find(o=>o.id.toLowerCase()===id.trim().toLowerCase());if(!order){result.innerHTML='<div class="statusline">Pesanan tidak ditemukan pada browser ini. Pastikan ID benar atau hubungi admin.</div>';return}
+result.innerHTML=`<div class="statusline"><strong>${order.id}</strong><p>${order.package} — ${rupiah(order.price)}</p><p>Jadwal: ${order.date} pukul ${order.time}</p><span class="status">${order.status}</span></div>`}
+document.getElementById("checkStatus").addEventListener("click",()=>renderStatus(document.getElementById("lookupId").value));
+function renderAdmin(){const box=document.getElementById("adminOrders"),orders=getOrders().slice().reverse();if(!orders.length){box.innerHTML='<div class="empty">Belum ada order demo yang dibuat dari browser ini.</div>';return}
+box.innerHTML='<div class="tablewrap"><table><thead><tr><th>ID</th><th>Paket</th><th>Jadwal</th><th>Status</th><th>Ubah</th></tr></thead><tbody>'+orders.map(o=>`<tr><td>${o.id}</td><td>${o.package}</td><td>${o.date} ${o.time}</td><td>${o.status}</td><td><select data-order="${o.id}" aria-label="Ubah status ${o.id}"><option ${o.status==="Menunggu konfirmasi"?"selected":""}>Menunggu konfirmasi</option><option ${o.status==="Pembayaran diterima"?"selected":""}>Pembayaran diterima</option><option ${o.status==="Sedang diproses"?"selected":""}>Sedang diproses</option><option ${o.status==="Selesai"?"selected":""}>Selesai</option></select></td></tr>`).join("")+'</tbody></table></div>';
+box.querySelectorAll("select[data-order]").forEach(sel=>sel.addEventListener("change",()=>{const all=getOrders(),item=all.find(o=>o.id===sel.dataset.order);if(item){item.status=sel.value;saveOrders(all);renderAdmin()}}))}
+
+const REVIEW_KEY="exoticgtps_reviews_v1";
+function getReviews(){try{return JSON.parse(localStorage.getItem(REVIEW_KEY)||"[]")}catch{return[]}}
+function renderReviews(){const box=document.getElementById("reviewList"),reviews=getReviews().slice().reverse();if(!reviews.length){box.innerHTML='<div class="empty">Belum ada ulasan. Jadilah pelanggan pertama yang memberikan rating.</div>';return}
+box.innerHTML=reviews.map(r=>`<article class="tile" style="margin-top:10px"><div class="row"><strong>${escapeText(r.name)}</strong><span style="color:#fcd34d">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)} (${r.stars}/5)</span></div><p style="margin-top:8px">${escapeText(r.comment)}</p><div class="hint">${new Date(r.createdAt).toLocaleDateString("id-ID")}</div></article>`).join("")}
+function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.getElementById("reviewForm").addEventListener("submit",e=>{e.preventDefault();const reviews=getReviews();reviews.push({name:document.getElementById("reviewName").value.trim(),stars:Number(document.getElementById("reviewStars").value),comment:document.getElementById("reviewComment").value.trim(),createdAt:new Date().toISOString()});localStorage.setItem(REVIEW_KEY,JSON.stringify(reviews));e.target.reset();renderReviews();alert("Terima kasih! Ulasan tersimpan pada perangkat ini.")});
+
+renderReviews();
+
+
 </script>
 </body>
 </html>
