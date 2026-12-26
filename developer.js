@@ -48,3 +48,26 @@ export async function getPromos() {
   if (error) throw error;
   return data;
 }
+
+
+export async function getOrders() {
+  const { data, error } = await supabase.from("orders").select("*").order("created_at", { ascending: false }).limit(100);
+  if (error) throw error;
+  return data || [];
+}
+
+export async function updateOrderStatus(id, status) {
+  const { error } = await supabase.from("orders").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
+  if (error) throw error;
+}
+
+export async function getReviews() {
+  const { data, error } = await supabase.from("reviews").select("*").order("created_at", { ascending: false }).limit(100);
+  if (error) throw error;
+  return data || [];
+}
+
+export async function approveReview(id, approved) {
+  const { error } = await supabase.from("reviews").update({ is_approved: approved }).eq("id", id);
+  if (error) throw error;
+}
